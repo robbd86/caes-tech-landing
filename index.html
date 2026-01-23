@@ -592,6 +592,58 @@
             margin-right: auto;
         }
 
+        .cta-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .cta-form-fields {
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .cta-form input[type="email"] {
+            flex: 1;
+            background: rgba(5, 13, 24, 0.6);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            color: var(--light);
+            padding: 0.95rem 1.1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-form input[type="email"]::placeholder {
+            color: rgba(232, 244, 240, 0.45);
+        }
+
+        .cta-form input[type="email"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15);
+        }
+
+        .cta-note {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
         /* Footer */
         footer {
             padding: 4rem;
@@ -740,6 +792,10 @@
 
             .cta-box {
                 padding: 3rem 2rem;
+            }
+
+            .cta-form-fields {
+                flex-direction: column;
             }
 
             .hero-buttons {
@@ -933,7 +989,13 @@
             <div class="section-tag">Ready to Transform?</div>
             <h2>Let's Build Something<br>Exceptional</h2>
             <p>Whether you need a single control panel or a complete AI-powered automation system, we're ready to engineer your solution.</p>
-            <button class="btn-primary">Schedule Consultation</button>
+            <form class="cta-form" id="consultation-form" name="consultation" method="POST" action="#">
+                <div class="cta-form-fields">
+                    <input type="email" name="email" placeholder="Work email" autocomplete="email" required>
+                    <button class="btn-primary" type="submit">Schedule Consultation</button>
+                </div>
+                <p class="cta-note" id="cta-status" aria-live="polite">Placeholder only — connect Google Sheets to enable submissions.</p>
+            </form>
         </div>
     </section>
 
@@ -997,6 +1059,18 @@
                 document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
             });
         });
+
+        // CTA form placeholder submission
+        const consultationForm = document.querySelector('#consultation-form');
+        if (consultationForm) {
+            const statusEl = document.querySelector('#cta-status');
+            consultationForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                if (statusEl) {
+                    statusEl.textContent = 'Placeholder only — connect Google Sheets to enable submissions.';
+                }
+            });
+        }
     </script>
 </body>
 </html>
