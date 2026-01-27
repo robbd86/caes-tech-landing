@@ -1059,6 +1059,15 @@
                 width: 100%;
             }
 
+            .btn-submit:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+            }
+
+            .btn-submit.loading {
+                animation: pulse 1.5s infinite;
+            }
+
             .checkbox-item,
             .radio-item label {
                 padding: 12px;
@@ -1401,8 +1410,8 @@
                         <h3 id="details-title">Your Details</h3>
                         <div class="field-row">
                             <div class="field-group">
-                                <label class="field-label" for="full-name">Full name</label>
-                                <input class="form-input" type="text" id="full-name" name="fullName" placeholder="Jordan Lee" autocomplete="name" required>
+                                <label class="field-label" for="fullName">Full name</label>
+                                <input class="form-input" type="text" id="fullName" name="fullName" placeholder="Jordan Lee" autocomplete="name" required>
                             </div>
                             <div class="field-group">
                                 <label class="field-label" for="email">Work email</label>
@@ -1424,8 +1433,8 @@
                         <h3 id="context-title">Additional Context</h3>
                         <div class="field-row">
                             <div class="field-group">
-                                <label class="field-label" for="company-size">Company size</label>
-                                <select class="form-select" id="company-size" name="companySize">
+                                <label class="field-label" for="companySize">Company size</label>
+                                <select class="form-select" id="companySize" name="companySize">
                                     <option value="" disabled selected>Select team size</option>
                                     <option value="1-25">1-25 employees</option>
                                     <option value="26-100">26-100 employees</option>
@@ -1580,13 +1589,14 @@
             const radioItems = document.querySelectorAll('.radio-item');
             const formError = document.querySelector('#formError');
             const successMessage = document.querySelector('#successMessage');
-            const requiredFields = {
-                painPoints: () => painPointForm.querySelectorAll('input[name="painPoints"]:checked').length > 0,
-                impact: () => !!painPointForm.querySelector('input[name="impact"]:checked'),
-                fullName: () => (painPointForm.querySelector('#full-name')?.value || '').trim().length > 0,
-                email: () => (painPointForm.querySelector('#email')?.value || '').trim().length > 0,
-                bottleneckDescription: () => (painPointForm.querySelector('#bottleneck-description')?.value || '').trim().length >= 50
-            };
+            const submitBtn = painPointForm.querySelector('.btn-submit');
+                const requiredFields = {
+                    painPoints: () => painPointForm.querySelectorAll('input[name="painPoints"]:checked').length > 0,
+                    impact: () => !!painPointForm.querySelector('input[name="impact"]:checked'),
+                    fullName: () => (painPointForm.querySelector('#fullName')?.value || '').trim().length > 0,
+                    email: () => (painPointForm.querySelector('#email')?.value || '').trim().length > 0,
+                    bottleneckDescription: () => (painPointForm.querySelector('#bottleneck-description')?.value || '').trim().length >= 50
+                };
 
             const updateProgress = () => {
                 const total = Object.keys(requiredFields).length;
@@ -1722,47 +1732,82 @@
                 bottleneckField.addEventListener('input', updateCounter);
                 updateCounter();
             }
-            painPointForm.addEventListener('submit', (event) => {
+            painPointForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
                 if (!validateCustomFields()) {
-                    event.preventDefault();
                     return;
                 }
                 if (!painPointForm.checkValidity()) {
-                    event.preventDefault();
                     painPointForm.reportValidity();
                     return;
                 }
-                event.preventDefault();
+
+                // Show loading state
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Submitting...';
+                    submitBtn.classList.add('loading');
+                }
+
+                // Collect all form data
+                const painPoints = Array.from(document.querySelectorAll('input[name="painPoints"]:checked'))
+                    .map(cb => cb.value);
+
                 const data = {
-                    painPoints: Array.from(painPointForm.querySelectorAll('input[name="painPoints"]:checked')).map(input => input.value),
-                    bottleneckDescription: bottleneckField ? bottleneckField.value : '',
-                    impact: painPointForm.querySelector('input[name="impact"]:checked')?.value || '',
-                    fullName: painPointForm.querySelector('#full-name')?.value || '',
-                    email: painPointForm.querySelector('#email')?.value || '',
-                    company: painPointForm.querySelector('#company')?.value || '',
-                    role: painPointForm.querySelector('#role')?.value || '',
-                    companySize: painPointForm.querySelector('#company-size')?.value || '',
-                    industry: painPointForm.querySelector('#industry')?.value || '',
-                    timeline: painPointForm.querySelector('#timeline')?.value || '',
-                    budget: painPointForm.querySelector('#budget')?.value || '',
+                    fullName: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    company: document.getElementById('company').value || '',
+                    role: document.getElementById('role').value || '',
+                    companySize: document.getElementById('companySize').value || '',
+                    industry: document.getElementById('industry').value || '',
+                    painPoints: painPoints.join(', '),
+                    bottleneckDescription: document.getElementById('bottleneck-description').value,
+                    impact: document.querySelector('input[name="impact"]:checked')?.value || '',
+                    timeline: document.getElementById('timeline').value || '',
+                    budget: document.getElementById('budget').value || '',
                     timestamp: new Date().toISOString()
                 };
 
                 console.log(data);
 
-                // fetch('YOUR-WEBHOOK-URL', {
-                //   method: 'POST',
-                //   headers: { 'Content-Type': 'application/json' },
-                //   body: JSON.stringify(data)
-                // });
-                painPointForm.style.display = 'none';
-                if (successMessage) {
-                    successMessage.style.display = 'block';
-                    successMessage.classList.add('animate-in');
-                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                if (statusEl) {
-                    statusEl.textContent = 'Thanks! Your responses are recorded locally for now.';
+                // Send to Formspree
+                try {
+                    const response = await fetch('https://formspree.io/f/xjgwzknp', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(data)
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok) {
+                        // Success - hide form and show success message
+                        painPointForm.style.display = 'none';
+                        if (successMessage) {
+                            successMessage.style.display = 'block';
+                            successMessage.classList.add('animate-in');
+                            successMessage.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    } else {
+                        throw new Error(result.error || 'Submission failed');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Something went wrong. Please try again or email us directly at rob@caestechsolutions.com');
+
+                    // Reset button state
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Get My Free Assessment';
+                        submitBtn.classList.remove('loading');
+                    }
                 }
             });
         }
