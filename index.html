@@ -1339,7 +1339,7 @@
                     <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
                 </div>
                 <div class="progress-text" id="progressText">Step 1 of 3</div>
-                <form class="questionnaire-form" id="pain-point-form" name="pain-point-questionnaire" method="POST" action="#">
+                <form class="questionnaire-form" id="assessmentForm" name="assessment" method="POST" action="#">
                     <section class="form-section" aria-labelledby="pain-points-title">
                         <h3 id="pain-points-title">What's Holding You Back?</h3>
                         <div class="option-grid">
@@ -1484,10 +1484,18 @@
                             <div class="char-counter" id="charCounter">0 / 50 characters minimum</div>
                         </div>
                     </section>
-                    <div class="form-footer">
-                        <div class="form-error" id="formError" role="alert" aria-live="polite"></div>
-                        <button class="btn-primary btn-submit" type="submit">Get My Free Assessment</button>
-                        <p class="form-note" id="questionnaire-status" aria-live="polite">Placeholder only — connect your form handler to enable submissions.</p>
+                    <!-- Formspree Configuration -->
+                    <input type="hidden" name="_subject" value="New CAES Tech Assessment from {{fullName}}">
+                    <input type="hidden" name="_cc" value="caestechsolutions@gmail.com">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_replyto" value="{{email}}">
+
+                    <div class="submit-section">
+                        <div class="form-footer">
+                            <div class="form-error" id="formError" role="alert" aria-live="polite"></div>
+                            <button class="btn-primary btn-submit" type="submit">Get My Free Assessment</button>
+                            <p class="form-note" id="questionnaire-status" aria-live="polite">Placeholder only — connect your form handler to enable submissions.</p>
+                        </div>
                     </div>
                 </form>
                 <div class="success-message" id="successMessage" style="display: none;">
@@ -1578,7 +1586,7 @@
         });
 
         // Questionnaire form placeholder submission
-        const painPointForm = document.querySelector('#pain-point-form');
+        const painPointForm = document.querySelector('#assessmentForm');
         if (painPointForm) {
             const statusEl = document.querySelector('#questionnaire-status');
             const progressBar = document.querySelector('#progressBar');
@@ -1800,7 +1808,7 @@
                     }
                 } catch (error) {
                     console.error('Error:', error);
-                    alert('Something went wrong. Please try again or email us directly at rob@caestechsolutions.com');
+                    alert('Something went wrong. Please try again or email us directly at caestechsolutions@gmail.com');
 
                     // Reset button state
                     if (submitBtn) {
