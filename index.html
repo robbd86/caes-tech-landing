@@ -541,61 +541,73 @@
             padding: 10rem 4rem;
             position: relative;
             z-index: 1;
+            background: #0a0e1a;
         }
 
         .questionnaire-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-            gap: 3rem;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+            gap: 2.5rem;
             align-items: start;
         }
 
-        .questionnaire-card {
-            padding: 3.5rem;
+        .questionnaire-card,
+        .questionnaire-side {
+            background: #0f1421;
             border: 1px solid rgba(0, 255, 136, 0.2);
-            position: relative;
-            background: rgba(10, 22, 40, 0.45);
+            padding: 3rem;
         }
 
-        .questionnaire-card::before,
-        .questionnaire-card::after {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            border: 2px solid var(--primary);
-        }
-
-        .questionnaire-card::before {
-            top: -2px;
-            left: -2px;
-            border-right: none;
-            border-bottom: none;
-        }
-
-        .questionnaire-card::after {
-            bottom: -2px;
-            right: -2px;
-            border-left: none;
-            border-top: none;
-        }
-
-        .questionnaire h2 {
+        .questionnaire-header h2 {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2rem, 4vw, 3rem);
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
             font-weight: 600;
-            margin-bottom: 1.25rem;
+            margin-bottom: 0.75rem;
         }
 
-        .questionnaire p {
+        .questionnaire-header p {
             color: var(--text-muted);
             font-size: 1rem;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #00cc6a, #00ff88);
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 0.85rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
         }
 
         .questionnaire-form {
             display: grid;
-            gap: 1.5rem;
+            gap: 2rem;
+        }
+
+        .form-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--light);
         }
 
         .field-row {
@@ -618,10 +630,9 @@
         }
 
         .form-input,
-        .form-select,
-        .form-textarea {
-            background: rgba(5, 13, 24, 0.6);
-            border: 1px solid rgba(0, 255, 136, 0.2);
+        .form-select {
+            background: rgba(5, 13, 24, 0.8);
+            border: 1px solid rgba(0, 255, 136, 0.25);
             color: var(--light);
             padding: 0.95rem 1.1rem;
             font-family: 'IBM Plex Mono', monospace;
@@ -631,21 +642,14 @@
             transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .form-input::placeholder,
-        .form-textarea::placeholder {
+        .form-input::placeholder {
             color: rgba(232, 244, 240, 0.45);
         }
 
         .form-input:focus,
-        .form-select:focus,
-        .form-textarea:focus {
+        .form-select:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15);
-        }
-
-        .form-textarea {
-            min-height: 140px;
-            resize: vertical;
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.2);
         }
 
         .option-grid {
@@ -654,26 +658,106 @@
             gap: 0.75rem;
         }
 
-        .option-item {
+        .checkbox-item {
             display: flex;
             gap: 0.6rem;
             align-items: flex-start;
-            padding: 0.75rem 0.9rem;
-            background: rgba(5, 13, 24, 0.45);
-            border: 1px solid rgba(0, 255, 136, 0.12);
+            padding: 14px;
+            background: #141b2d;
+            border: 2px solid #1a2030;
+            border-radius: 8px;
+            cursor: pointer;
             color: var(--light);
             font-size: 0.9rem;
+            transition: border-color 0.3s ease;
         }
 
-        .option-item input {
+        .checkbox-item:hover {
+            border-color: var(--primary);
+        }
+
+        .checkbox-item.checked {
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .checkbox-item input {
             accent-color: var(--primary);
             margin-top: 0.15rem;
         }
 
-        .questionnaire-side {
-            padding: 2.5rem;
-            border: 1px solid rgba(0, 255, 136, 0.1);
-            background: rgba(10, 22, 40, 0.35);
+        .radio-list {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .radio-item label {
+            display: flex;
+            gap: 0.6rem;
+            align-items: flex-start;
+            padding: 14px;
+            background: #141b2d;
+            border: 2px solid #1a2030;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--light);
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .radio-item label:hover {
+            border-color: var(--primary);
+        }
+
+        .radio-item label:has(input:checked) {
+            border-color: var(--primary);
+        }
+
+        .radio-item.checked label {
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .radio-item input {
+            accent-color: var(--primary);
+            margin-top: 0.15rem;
+        }
+
+        .char-counter {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .char-counter.warning {
+            color: #ff4d4d;
+        }
+
+        .is-invalid {
+            border-color: #ff4d4d !important;
+            box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.2);
+        }
+
+        .checkbox-item.is-invalid,
+        .radio-item.is-invalid label {
+            border-color: #ff4d4d;
+        }
+
+        .form-error {
+            color: #ff4d4d;
+            font-size: 0.85rem;
+        }
+
+        .form-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .form-note {
+            color: var(--text-muted);
+            font-size: 0.85rem;
         }
 
         .questionnaire-side h3 {
@@ -698,19 +782,6 @@
         .questionnaire-side li::before {
             content: '▸';
             color: var(--primary);
-        }
-
-        .form-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .form-note {
-            color: var(--text-muted);
-            font-size: 0.85rem;
         }
 
         /* CTA Section */
@@ -1176,111 +1247,176 @@
     </section>
 
     <section class="questionnaire" id="questionnaire">
-        <div class="section-header">
-            <div>
-                <div class="section-tag">Business Pain Points</div>
-                <h2 class="section-title">Automation Readiness Questionnaire</h2>
-            </div>
-            <div class="section-number">03</div>
-        </div>
         <div class="questionnaire-grid">
             <div class="questionnaire-card reveal">
-                <h2>Tell Us Where It Hurts</h2>
-                <p>Share the operational bottlenecks holding your team back. We'll review your answers and send a tailored action plan.</p>
+                <header class="questionnaire-header">
+                    <h2>Automation Assessment</h2>
+                    <p>Identify operational bottlenecks</p>
+                </header>
+                <div class="progress-container" aria-hidden="true">
+                    <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+                </div>
+                <div class="progress-text" id="progressText">Step 1 of 3</div>
                 <form class="questionnaire-form" id="pain-point-form" name="pain-point-questionnaire" method="POST" action="#">
-                    <div class="field-row">
-                        <div class="field-group">
-                            <label class="field-label" for="full-name">Full name</label>
-                            <input class="form-input" type="text" id="full-name" name="fullName" placeholder="Jordan Lee" autocomplete="name" required>
-                        </div>
-                        <div class="field-group">
-                            <label class="field-label" for="company">Company</label>
-                            <input class="form-input" type="text" id="company" name="company" placeholder="Company name" autocomplete="organization" required>
-                        </div>
-                    </div>
-                    <div class="field-row">
-                        <div class="field-group">
-                            <label class="field-label" for="role">Role / Title</label>
-                            <input class="form-input" type="text" id="role" name="role" placeholder="Operations Manager" autocomplete="organization-title">
-                        </div>
-                        <div class="field-group">
-                            <label class="field-label" for="email">Work email</label>
-                            <input class="form-input" type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required>
-                        </div>
-                    </div>
-                    <div class="field-row">
-                        <div class="field-group">
-                            <label class="field-label" for="company-size">Company size</label>
-                            <select class="form-select" id="company-size" name="companySize" required>
-                                <option value="" disabled selected>Select team size</option>
-                                <option value="1-25">1-25 employees</option>
-                                <option value="26-100">26-100 employees</option>
-                                <option value="101-500">101-500 employees</option>
-                                <option value="501-1000">501-1000 employees</option>
-                                <option value="1000+">1000+ employees</option>
-                            </select>
-                        </div>
-                        <div class="field-group">
-                            <label class="field-label" for="industry">Industry</label>
-                            <select class="form-select" id="industry" name="industry" required>
-                                <option value="" disabled selected>Select industry</option>
-                                <option value="manufacturing">Manufacturing</option>
-                                <option value="energy">Energy / Utilities</option>
-                                <option value="logistics">Logistics / Warehousing</option>
-                                <option value="food">Food & Beverage</option>
-                                <option value="pharma">Pharma / Biotech</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="field-group">
-                        <span class="field-label">Primary pain points</span>
+                    <section class="form-section" aria-labelledby="pain-points-title">
+                        <h3 id="pain-points-title">What's Holding You Back?</h3>
                         <div class="option-grid">
-                            <label class="option-item"><input type="checkbox" name="painPoints" value="downtime">Unplanned downtime and equipment failures</label>
-                            <label class="option-item"><input type="checkbox" name="painPoints" value="manual-reporting">Manual reporting and spreadsheet chaos</label>
-                            <label class="option-item"><input type="checkbox" name="painPoints" value="data-silos">Disconnected systems and data silos</label>
-                            <label class="option-item"><input type="checkbox" name="painPoints" value="quality">Quality drift and rework</label>
-                            <label class="option-item"><input type="checkbox" name="painPoints" value="labor">Labor shortages and skill gaps</label>
-                            <label class="option-item"><input type="checkbox" name="painPoints" value="safety">Safety incidents and compliance risk</label>
-                        </div>
-                    </div>
-                    <div class="field-row">
-                        <div class="field-group">
-                            <span class="field-label">Current impact level</span>
-                            <div class="option-grid">
-                                <label class="option-item"><input type="radio" name="impact" value="minor" required>Minor — manageable</label>
-                                <label class="option-item"><input type="radio" name="impact" value="moderate">Moderate — slowing growth</label>
-                                <label class="option-item"><input type="radio" name="impact" value="severe">Severe — affecting revenue</label>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="downtime" name="painPoints" value="downtime" required>
+                                <label for="downtime">⚠️ Unplanned downtime costing £5K+ per incident</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="manual-reporting" name="painPoints" value="manual-reporting">
+                                <label for="manual-reporting">📊 Manual reporting taking 10+ hours per week</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="data-silos" name="painPoints" value="data-silos">
+                                <label for="data-silos">🔌 Disconnected systems requiring duplicate data entry</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="quality" name="painPoints" value="quality">
+                                <label for="quality">🔧 Quality issues causing rework and waste</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="labor" name="painPoints" value="labor">
+                                <label for="labor">👷 Labor shortages with no one trained on critical systems</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="safety" name="painPoints" value="safety">
+                                <label for="safety">⚡ Safety incidents putting HSE compliance at risk</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="energy" name="painPoints" value="energy">
+                                <label for="energy">💰 Energy costs out of control with no visibility</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bottlenecks" name="painPoints" value="bottlenecks">
+                                <label for="bottlenecks">📉 Production bottlenecks with no real-time data</label>
                             </div>
                         </div>
                         <div class="field-group">
-                            <label class="field-label" for="timeline">Desired timeline</label>
-                            <select class="form-select" id="timeline" name="timeline" required>
-                                <option value="" disabled selected>Select timeline</option>
-                                <option value="0-3">0-3 months</option>
-                                <option value="3-6">3-6 months</option>
-                                <option value="6-12">6-12 months</option>
-                                <option value="12+">12+ months</option>
-                            </select>
+                            <span class="field-label">What's the financial impact?</span>
+                            <div class="radio-list">
+                                <div class="radio-item">
+                                    <label for="impact-minor">
+                                        <input type="radio" id="impact-minor" name="impact" value="minor" required>
+                                        Minor impact (costing under £10K/year)
+                                    </label>
+                                </div>
+                                <div class="radio-item">
+                                    <label for="impact-moderate">
+                                        <input type="radio" id="impact-moderate" name="impact" value="moderate">
+                                        Moderate impact (£10K-£50K/year)
+                                    </label>
+                                </div>
+                                <div class="radio-item">
+                                    <label for="impact-severe">
+                                        <input type="radio" id="impact-severe" name="impact" value="severe">
+                                        Severe impact (£50K-£250K/year)
+                                    </label>
+                                </div>
+                                <div class="radio-item">
+                                    <label for="impact-critical">
+                                        <input type="radio" id="impact-critical" name="impact" value="critical">
+                                        Critical impact (£250K+/year)
+                                    </label>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    <div class="field-group">
-                        <label class="field-label" for="bottleneck">Describe the biggest bottleneck</label>
-                        <textarea class="form-textarea" id="bottleneck" name="bottleneck" placeholder="Example: changeovers take 4 hours and require 3 supervisors."></textarea>
-                    </div>
+                    </section>
+                    <section class="form-section" aria-labelledby="details-title">
+                        <h3 id="details-title">Your Details</h3>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label" for="full-name">Full name</label>
+                                <input class="form-input" type="text" id="full-name" name="fullName" placeholder="Jordan Lee" autocomplete="name" required>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="email">Work email</label>
+                                <input class="form-input" type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label" for="company">Company</label>
+                                <input class="form-input" type="text" id="company" name="company" placeholder="Company name" autocomplete="organization" required>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="role">Role / Title</label>
+                                <input class="form-input" type="text" id="role" name="role" placeholder="Operations Manager" autocomplete="organization-title" required>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="form-section" aria-labelledby="context-title">
+                        <h3 id="context-title">Additional Context</h3>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label" for="company-size">Company size</label>
+                                <select class="form-select" id="company-size" name="companySize">
+                                    <option value="" disabled selected>Select team size</option>
+                                    <option value="1-25">1-25 employees</option>
+                                    <option value="26-100">26-100 employees</option>
+                                    <option value="101-500">101-500 employees</option>
+                                    <option value="501-1000">501-1000 employees</option>
+                                    <option value="1000+">1000+ employees</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="industry">Industry</label>
+                                <select class="form-select" id="industry" name="industry">
+                                    <option value="" disabled selected>Select industry</option>
+                                    <option value="manufacturing">Manufacturing</option>
+                                    <option value="energy">Energy / Utilities</option>
+                                    <option value="logistics">Logistics / Warehousing</option>
+                                    <option value="food">Food & Beverage</option>
+                                    <option value="pharma">Pharma / Biotech</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field-group">
+                                <label class="field-label" for="timeline">Desired timeline</label>
+                                <select class="form-select" id="timeline" name="timeline">
+                                    <option value="" disabled selected>Select timeline</option>
+                                    <option value="0-3">0-3 months</option>
+                                    <option value="3-6">3-6 months</option>
+                                    <option value="6-12">6-12 months</option>
+                                    <option value="12+">12+ months</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="budget">Estimated budget</label>
+                                <select class="form-select" id="budget" name="budget">
+                                    <option value="" disabled selected>Select budget</option>
+                                    <option value="under-50">Under $50k</option>
+                                    <option value="50-150">$50k-$150k</option>
+                                    <option value="150-500">$150k-$500k</option>
+                                    <option value="500-plus">$500k+</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="bottleneck-description">Describe the bottleneck (50+ characters)</label>
+                            <textarea class="form-input" id="bottleneck-description" name="bottleneckDescription" minlength="50" required placeholder="Example: changeovers take 4 hours and require 3 supervisors to coordinate."></textarea>
+                            <div class="char-counter" id="charCounter">0 / 50 characters minimum</div>
+                        </div>
+                    </section>
                     <div class="form-footer">
-                        <button class="btn-primary" type="submit">Send My Assessment</button>
+                        <div class="form-error" id="formError" role="alert" aria-live="polite"></div>
+                        <button class="btn-primary" type="submit">Get My Free Assessment</button>
                         <p class="form-note" id="questionnaire-status" aria-live="polite">Placeholder only — connect your form handler to enable submissions.</p>
                     </div>
                 </form>
             </div>
-            <aside class="questionnaire-side reveal">
-                <h3>What You Receive</h3>
+            <aside class="questionnaire-side reveal" aria-labelledby="results-title">
+                <h3 id="results-title">What You'll Receive</h3>
                 <ul>
-                    <li>Priority-ranked pain points and quick wins.</li>
-                    <li>Automation roadmap aligned to ROI and safety.</li>
-                    <li>Suggested control, data, and AI upgrades.</li>
-                    <li>Budget ranges and project timeline estimate.</li>
+                    <li>Ranked bottlenecks and fast-win opportunities.</li>
+                    <li>Automation roadmap tied to ROI and safety.</li>
+                    <li>Recommended control, data, and AI upgrades.</li>
+                    <li>Implementation timeline and staffing guidance.</li>
+                    <li>Budget range aligned to your priorities.</li>
                 </ul>
             </aside>
         </div>
@@ -1357,7 +1493,165 @@
         const painPointForm = document.querySelector('#pain-point-form');
         if (painPointForm) {
             const statusEl = document.querySelector('#questionnaire-status');
+            const progressBar = document.querySelector('#progressBar');
+            const progressText = document.querySelector('#progressText');
+            const bottleneckField = document.querySelector('#bottleneck-description');
+            const charCounter = document.querySelector('#charCounter');
+            const checkboxItems = document.querySelectorAll('.checkbox-item');
+            const radioItems = document.querySelectorAll('.radio-item');
+            const formError = document.querySelector('#formError');
+            const requiredFields = {
+                painPoints: () => painPointForm.querySelectorAll('input[name="painPoints"]:checked').length > 0,
+                impact: () => !!painPointForm.querySelector('input[name="impact"]:checked'),
+                fullName: () => (painPointForm.querySelector('#full-name')?.value || '').trim().length > 0,
+                email: () => (painPointForm.querySelector('#email')?.value || '').trim().length > 0,
+                bottleneckDescription: () => (painPointForm.querySelector('#bottleneck-description')?.value || '').trim().length >= 50
+            };
+
+            const updateProgress = () => {
+                const total = Object.keys(requiredFields).length;
+                const completed = Object.values(requiredFields).filter(check => check()).length;
+                const percent = Math.round((completed / total) * 100);
+
+                if (progressBar) {
+                    progressBar.style.width = `${percent}%`;
+                }
+
+                if (progressText) {
+                    if (percent < 40) {
+                        progressText.textContent = 'Step 1 of 3';
+                    } else if (percent < 75) {
+                        progressText.textContent = 'Step 2 of 3';
+                    } else {
+                        progressText.textContent = 'Step 3 of 3';
+                    }
+                }
+            };
+
+            const clearValidationState = () => {
+                if (formError) {
+                    formError.textContent = '';
+                }
+                checkboxItems.forEach(item => item.classList.remove('is-invalid'));
+                radioItems.forEach(item => item.classList.remove('is-invalid'));
+                painPointForm.querySelectorAll('.is-invalid').forEach(el => {
+                    if (el instanceof HTMLElement) {
+                        el.classList.remove('is-invalid');
+                    }
+                });
+            };
+
+            const setInvalid = (elements) => {
+                elements.forEach(el => {
+                    if (el instanceof HTMLElement) {
+                        el.classList.add('is-invalid');
+                    }
+                });
+            };
+
+            const validateCustomFields = () => {
+                clearValidationState();
+                const checkedPainPoints = painPointForm.querySelectorAll('input[name="painPoints"]:checked').length;
+                const impactSelected = painPointForm.querySelector('input[name="impact"]:checked');
+                const bottleneckLength = bottleneckField ? bottleneckField.value.length : 0;
+
+                let firstInvalid = null;
+                let errorMessage = '';
+
+                if (checkedPainPoints === 0) {
+                    errorMessage = 'Please select at least one pain point';
+                    setInvalid(Array.from(checkboxItems));
+                    firstInvalid = checkboxItems[0];
+                } else if (bottleneckLength < 50) {
+                    errorMessage = 'Please provide at least 50 characters describing your biggest bottleneck';
+                    if (bottleneckField) {
+                        bottleneckField.classList.add('is-invalid');
+                        firstInvalid = bottleneckField;
+                    }
+                } else if (!impactSelected) {
+                    errorMessage = 'Please select the financial impact level';
+                    setInvalid(Array.from(radioItems));
+                    firstInvalid = radioItems[0];
+                }
+
+                if (errorMessage && formError) {
+                    formError.textContent = errorMessage;
+                }
+
+                if (firstInvalid) {
+                    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (firstInvalid instanceof HTMLTextAreaElement) {
+                        firstInvalid.focus();
+                    }
+                }
+
+                return !errorMessage;
+            };
+
+            painPointForm.addEventListener('input', () => {
+                clearValidationState();
+                updateProgress();
+            });
+            painPointForm.addEventListener('change', () => {
+                clearValidationState();
+                updateProgress();
+            });
+            updateProgress();
+            checkboxItems.forEach(item => {
+                const input = item.querySelector('input[type="checkbox"]');
+                const updateCheckboxState = () => {
+                    if (!input) {
+                        return;
+                    }
+                    item.classList.toggle('checked', input.checked);
+                };
+                item.addEventListener('click', (event) => {
+                    if (event.target instanceof HTMLInputElement) {
+                        return;
+                    }
+                    input?.click();
+                });
+                input?.addEventListener('change', updateCheckboxState);
+                updateCheckboxState();
+            });
+
+            radioItems.forEach(item => {
+                const input = item.querySelector('input[type="radio"]');
+                const updateRadioState = () => {
+                    if (!input || !input.checked) {
+                        return;
+                    }
+                    radioItems.forEach(radioItem => radioItem.classList.remove('checked'));
+                    item.classList.add('checked');
+                };
+                item.addEventListener('click', (event) => {
+                    if (event.target instanceof HTMLInputElement) {
+                        return;
+                    }
+                    input?.click();
+                });
+                input?.addEventListener('change', updateRadioState);
+                updateRadioState();
+            });
+            if (bottleneckField && charCounter) {
+                const updateCounter = () => {
+                    const currentLength = bottleneckField.value.length;
+                    charCounter.textContent = `${currentLength} / 50 characters minimum`;
+                    charCounter.classList.toggle('warning', currentLength < 50);
+                };
+                bottleneckField.addEventListener('input', updateCounter);
+                updateCounter();
+            }
             painPointForm.addEventListener('submit', (event) => {
+                if (!validateCustomFields()) {
+                    event.preventDefault();
+                    return;
+                }
+                if (!painPointForm.checkValidity()) {
+                    event.preventDefault();
+                    painPointForm.reportValidity();
+                    return;
+                }
                 event.preventDefault();
                 if (statusEl) {
                     statusEl.textContent = 'Thanks! Your responses are recorded locally for now.';
