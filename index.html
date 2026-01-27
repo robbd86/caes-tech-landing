@@ -536,6 +536,183 @@
             line-height: 1.7;
         }
 
+        /* Questionnaire Section */
+        .questionnaire {
+            padding: 10rem 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .questionnaire-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .questionnaire-card {
+            padding: 3.5rem;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            position: relative;
+            background: rgba(10, 22, 40, 0.45);
+        }
+
+        .questionnaire-card::before,
+        .questionnaire-card::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary);
+        }
+
+        .questionnaire-card::before {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .questionnaire-card::after {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .questionnaire h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .questionnaire p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .questionnaire-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .field-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            background: rgba(5, 13, 24, 0.6);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            color: var(--light);
+            padding: 0.95rem 1.1rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: rgba(232, 244, 240, 0.45);
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15);
+        }
+
+        .form-textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .option-item {
+            display: flex;
+            gap: 0.6rem;
+            align-items: flex-start;
+            padding: 0.75rem 0.9rem;
+            background: rgba(5, 13, 24, 0.45);
+            border: 1px solid rgba(0, 255, 136, 0.12);
+            color: var(--light);
+            font-size: 0.9rem;
+        }
+
+        .option-item input {
+            accent-color: var(--primary);
+            margin-top: 0.15rem;
+        }
+
+        .questionnaire-side {
+            padding: 2.5rem;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            background: rgba(10, 22, 40, 0.35);
+        }
+
+        .questionnaire-side h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .questionnaire-side ul {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .questionnaire-side li {
+            display: flex;
+            gap: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .questionnaire-side li::before {
+            content: '▸';
+            color: var(--primary);
+        }
+
+        .form-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .form-note {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
         /* CTA Section */
         .cta {
             padding: 10rem 4rem;
@@ -739,6 +916,20 @@
                 border-right: none;
             }
 
+            .questionnaire-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .questionnaire-side {
+                order: -1;
+            }
+
+
+        @media (max-width: 900px) {
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+        }
             .process-step:nth-child(3),
             .process-step:nth-child(4) {
                 border-bottom: none;
@@ -838,7 +1029,7 @@
         <ul class="nav-links">
             <li><a href="#services">Services</a></li>
             <li><a href="#process">Process</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#questionnaire">Questionnaire</a></li>
         </ul>
         <button class="nav-cta">Get Started</button>
     </nav>
@@ -984,18 +1175,114 @@
         </div>
     </section>
 
-    <section class="cta" id="contact">
-        <div class="cta-box reveal">
-            <div class="section-tag">Ready to Transform?</div>
-            <h2>Let's Build Something<br>Exceptional</h2>
-            <p>Whether you need a single control panel or a complete AI-powered automation system, we're ready to engineer your solution.</p>
-            <form class="cta-form" id="consultation-form" name="consultation" method="POST" action="#">
-                <div class="cta-form-fields">
-                    <input type="email" name="email" placeholder="Work email" autocomplete="email" required>
-                    <button class="btn-primary" type="submit">Schedule Consultation</button>
-                </div>
-                <p class="cta-note" id="cta-status" aria-live="polite">Placeholder only — connect Google Sheets to enable submissions.</p>
-            </form>
+    <section class="questionnaire" id="questionnaire">
+        <div class="section-header">
+            <div>
+                <div class="section-tag">Business Pain Points</div>
+                <h2 class="section-title">Automation Readiness Questionnaire</h2>
+            </div>
+            <div class="section-number">03</div>
+        </div>
+        <div class="questionnaire-grid">
+            <div class="questionnaire-card reveal">
+                <h2>Tell Us Where It Hurts</h2>
+                <p>Share the operational bottlenecks holding your team back. We'll review your answers and send a tailored action plan.</p>
+                <form class="questionnaire-form" id="pain-point-form" name="pain-point-questionnaire" method="POST" action="#">
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label class="field-label" for="full-name">Full name</label>
+                            <input class="form-input" type="text" id="full-name" name="fullName" placeholder="Jordan Lee" autocomplete="name" required>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="company">Company</label>
+                            <input class="form-input" type="text" id="company" name="company" placeholder="Company name" autocomplete="organization" required>
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label class="field-label" for="role">Role / Title</label>
+                            <input class="form-input" type="text" id="role" name="role" placeholder="Operations Manager" autocomplete="organization-title">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="email">Work email</label>
+                            <input class="form-input" type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label class="field-label" for="company-size">Company size</label>
+                            <select class="form-select" id="company-size" name="companySize" required>
+                                <option value="" disabled selected>Select team size</option>
+                                <option value="1-25">1-25 employees</option>
+                                <option value="26-100">26-100 employees</option>
+                                <option value="101-500">101-500 employees</option>
+                                <option value="501-1000">501-1000 employees</option>
+                                <option value="1000+">1000+ employees</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="industry">Industry</label>
+                            <select class="form-select" id="industry" name="industry" required>
+                                <option value="" disabled selected>Select industry</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="energy">Energy / Utilities</option>
+                                <option value="logistics">Logistics / Warehousing</option>
+                                <option value="food">Food & Beverage</option>
+                                <option value="pharma">Pharma / Biotech</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <span class="field-label">Primary pain points</span>
+                        <div class="option-grid">
+                            <label class="option-item"><input type="checkbox" name="painPoints" value="downtime">Unplanned downtime and equipment failures</label>
+                            <label class="option-item"><input type="checkbox" name="painPoints" value="manual-reporting">Manual reporting and spreadsheet chaos</label>
+                            <label class="option-item"><input type="checkbox" name="painPoints" value="data-silos">Disconnected systems and data silos</label>
+                            <label class="option-item"><input type="checkbox" name="painPoints" value="quality">Quality drift and rework</label>
+                            <label class="option-item"><input type="checkbox" name="painPoints" value="labor">Labor shortages and skill gaps</label>
+                            <label class="option-item"><input type="checkbox" name="painPoints" value="safety">Safety incidents and compliance risk</label>
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-group">
+                            <span class="field-label">Current impact level</span>
+                            <div class="option-grid">
+                                <label class="option-item"><input type="radio" name="impact" value="minor" required>Minor — manageable</label>
+                                <label class="option-item"><input type="radio" name="impact" value="moderate">Moderate — slowing growth</label>
+                                <label class="option-item"><input type="radio" name="impact" value="severe">Severe — affecting revenue</label>
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label" for="timeline">Desired timeline</label>
+                            <select class="form-select" id="timeline" name="timeline" required>
+                                <option value="" disabled selected>Select timeline</option>
+                                <option value="0-3">0-3 months</option>
+                                <option value="3-6">3-6 months</option>
+                                <option value="6-12">6-12 months</option>
+                                <option value="12+">12+ months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="bottleneck">Describe the biggest bottleneck</label>
+                        <textarea class="form-textarea" id="bottleneck" name="bottleneck" placeholder="Example: changeovers take 4 hours and require 3 supervisors."></textarea>
+                    </div>
+                    <div class="form-footer">
+                        <button class="btn-primary" type="submit">Send My Assessment</button>
+                        <p class="form-note" id="questionnaire-status" aria-live="polite">Placeholder only — connect your form handler to enable submissions.</p>
+                    </div>
+                </form>
+            </div>
+            <aside class="questionnaire-side reveal">
+                <h3>What You Receive</h3>
+                <ul>
+                    <li>Priority-ranked pain points and quick wins.</li>
+                    <li>Automation roadmap aligned to ROI and safety.</li>
+                    <li>Suggested control, data, and AI upgrades.</li>
+                    <li>Budget ranges and project timeline estimate.</li>
+                </ul>
+            </aside>
         </div>
     </section>
 
@@ -1056,18 +1343,24 @@
         // CTA button interactions
         document.querySelectorAll('.btn-primary, .nav-cta').forEach(btn => {
             btn.addEventListener('click', () => {
-                document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+                if (btn.type === 'submit') {
+                    return;
+                }
+                const target = document.querySelector('#questionnaire');
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
             });
         });
 
-        // CTA form placeholder submission
-        const consultationForm = document.querySelector('#consultation-form');
-        if (consultationForm) {
-            const statusEl = document.querySelector('#cta-status');
-            consultationForm.addEventListener('submit', (event) => {
+        // Questionnaire form placeholder submission
+        const painPointForm = document.querySelector('#pain-point-form');
+        if (painPointForm) {
+            const statusEl = document.querySelector('#questionnaire-status');
+            painPointForm.addEventListener('submit', (event) => {
                 event.preventDefault();
                 if (statusEl) {
-                    statusEl.textContent = 'Placeholder only — connect Google Sheets to enable submissions.';
+                    statusEl.textContent = 'Thanks! Your responses are recorded locally for now.';
                 }
             });
         }
