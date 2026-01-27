@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAES Tech Solutions | Free Automation Quick-Start Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --card: #0f1421;
+            --accent: #00ff88;
+            --text: #e8f4f0;
+            --muted: #7f95a8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scanlines {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(0, 255, 136, 0.06) 0%,
+                rgba(0, 255, 136, 0.02) 50%,
+                rgba(0, 255, 136, 0.06) 100%
+            );
+            background-size: 100% 6px;
+            opacity: 0.4;
+            animation: scan 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 120px; }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(0, 255, 136, 0.25);
+            padding: 3rem;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 4vw, 2.7rem);
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .benefits {
+            text-align: left;
+            display: grid;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .benefits li {
+            list-style: none;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .benefits li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        form {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            text-align: left;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--muted);
+        }
+
+        input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: rgba(5, 13, 24, 0.9);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15);
+        }
+
+        .btn {
+            background: var(--accent);
+            color: #04110a;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .footer-note {
+            font-size: 0.85rem;
+            color: var(--muted);
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        #successState {
+            display: none;
+            text-align: center;
+            padding: 2.5rem;
+            border-radius: 16px;
+            background: rgba(0, 255, 136, 0.08);
+            border: 1px solid rgba(0, 255, 136, 0.25);
+            box-shadow: 0 8px 32px rgba(0,255,136,0.08);
+            animation: fadeIn 0.7s ease;
+        }
+
+        #successState .icon {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        #successState h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scanlines"></div>
+    <main class="card">
+        <div class="logo">CAES TECH SOLUTIONS</div>
+        <h1>Free Automation Quick-Start Guide</h1>
+        <p class="subtitle">Get our 15-page guide revealing the 5 automation projects that deliver ROI in under 90 days</p>
+
+        <ul class="benefits">
+            <li>5 automation projects with proven ROI under 90 days</li>
+            <li>Cost breakdown and timeline for each project</li>
+            <li>Common pitfalls and how to avoid them</li>
+            <li>Simple readiness checklist for your business</li>
+            <li>Real UK manufacturing case studies</li>
+        </ul>
+
+        <div id="formContent">
+            <form id="leadForm" action="#" method="post">
+                <div>
+                    <label for="firstName">First Name *</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div>
+                    <label for="workEmail">Work Email *</label>
+                    <input type="email" id="workEmail" name="workEmail" required>
+                </div>
+                <div>
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName" name="companyName">
+                </div>
+                <button class="btn" type="submit">Send Me The Guide</button>
+            </form>
+            <div class="footer-note">
+                <span>🔒 Your information is safe. No spam, ever.</span>
+                <span>Trusted by operations managers across the UK</span>
+            </div>
+        </div>
+        <div id="successState">
+            <div class="icon">✓</div>
+            <h2>Check Your Inbox!</h2>
+            <p id="successEmail">Your Automation Quick-Start Guide is on its way to </p>
+            <p>Don't see it? Check your spam folder</p>
+        </div>
+    </main>
+</body>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('leadForm');
+    const formContent = document.getElementById('formContent');
+    const successState = document.getElementById('successState');
+    const successEmail = document.getElementById('successEmail');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const firstName = form.firstName.value.trim();
+            const workEmail = form.workEmail.value.trim();
+            const companyName = form.companyName.value.trim();
+            // Optionally validate here
+            formContent.style.display = 'none';
+            successState.style.display = 'block';
+            successEmail.textContent = `Your Automation Quick-Start Guide is on its way to ${workEmail}`;
+            successState.classList.add('fadeIn');
+            successState.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    }
+});
+</script>
+</html>
